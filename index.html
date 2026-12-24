@@ -26,67 +26,115 @@
       color: var(--text); height: 100vh; overflow: hidden; display: flex; flex-direction: column;
     }
 
-    /* LOADING SCREEN */
+    .ess-img { object-fit: contain; vertical-align: middle; }
+
+    /* =========================================
+       LAYER 5: LOADING SCREEN
+       ========================================= */
     #loading-screen {
       position: fixed; inset: 0;
-      background: linear-gradient(180deg, #1b4328 0%, #09120c 100%);
+      background:
+        radial-gradient(2px 2px at 15% 18%, #fff 80%, transparent),
+        radial-gradient(2px 2px at 82% 24%, #fff 80%, transparent),
+        radial-gradient(1.5px 1.5px at 42% 12%, #ffe27a 80%, transparent),
+        radial-gradient(2px 2px at 68% 38%, #fff 80%, transparent),
+        radial-gradient(1.5px 1.5px at 26% 52%, #fff 80%, transparent),
+        radial-gradient(2px 2px at 90% 56%, #ffe27a 80%, transparent),
+        linear-gradient(180deg, #060f26 0%, #0e1f4d 58%, #1e4280 78%, #2e7d21 82%, #6ec824 100%);
       display: flex; flex-direction: column; align-items: center; justify-content: space-between;
-      padding: 50px 24px 32px; z-index: 999; transition: opacity 0.4s ease;
+      padding: 28px 18px 0; z-index: 999; transition: opacity 0.4s ease; overflow: hidden;
     }
-    .loader-logo { text-align: center; margin-top: 40px; }
-    .loader-mug { font-size: 86px; filter: drop-shadow(0 12px 24px rgba(246,196,69,0.35)); animation: bounce 1.5s infinite ease-in-out; }
-    @keyframes bounce { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-10px);} }
-    .loader-title {
-      font-size: 34px; font-weight: 900; margin: 10px 0 4px;
-      background: linear-gradient(180deg, #ffe27a 0%, #f6c445 55%, #38d66b 100%);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    }
-    .loader-sub { color: var(--muted); font-size: 13px; font-weight: 700; letter-spacing: 2px; }
-    .loader-bar-wrap { width: 100%; max-width: 280px; height: 12px; background: rgba(255,255,255,0.12); border-radius: 999px; overflow: hidden; margin-bottom: 14px; }
-    .loader-bar { width: 0%; height: 100%; background: linear-gradient(90deg, var(--green), var(--gold)); border-radius: 999px; transition: width 0.15s linear; }
-    .disclaimer { font-size: 11px; line-height: 1.45; color: #8ca394; text-align: center; max-width: 340px; }
+    .ls-top { display: flex; flex-direction: column; align-items: center; text-align: center; width: 100%; max-width: 360px; margin-top: 8px; }
+    .ls-mascot { width: 112px; height: 112px; object-fit: contain; filter: drop-shadow(0 8px 18px rgba(0,0,0,0.45)); animation: bounce 1.6s infinite ease-in-out; margin-bottom: -10px; position: relative; z-index: 2; }
+    @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+    .ls-title-ess { font-size: 42px; font-weight: 900; line-height: 0.95; letter-spacing: 1px; background: linear-gradient(180deg, #a8f04a 0%, #4ec426 60%, #2a7a14 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 3px 0 #163d0b); }
+    .ls-title-coin { font-size: 50px; font-weight: 900; line-height: 0.95; letter-spacing: 2px; background: linear-gradient(180deg, #fff199 0%, #f6b81d 55%, #b86a07 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 4px 0 #593102); margin-bottom: 14px; }
+    .ls-feature { display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 16px; font-weight: 900; line-height: 1.25; color: #fff; text-shadow: 0 2px 6px rgba(0,0,0,0.6); margin: 6px 0; }
+    .ls-feature.ton-line { color: #7ae5ff; }
+    .ls-feature img { width: 32px; height: 32px; object-fit: contain; flex-shrink: 0; }
+    .ls-bubble { position: relative; background: #fff; color: #d61c1c; font-size: 20px; font-weight: 900; padding: 12px 26px; border-radius: 14px; margin-top: 14px; box-shadow: 0 6px 18px rgba(0,0,0,0.35); }
+    .ls-bubble::after { content: ""; position: absolute; bottom: -10px; right: 32px; width: 18px; height: 18px; background: #fff; border-radius: 50%; }
+    .ls-hero-coin-wrap { position: relative; display: flex; flex-direction: column; align-items: center; margin-top: 10px; flex: 1; justify-content: flex-end; width: 100%; }
+    .ls-big-coin { width: 165px; height: 165px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff08a 0%, #f6c445 55%, #b87809 100%); border: 8px solid #ffd966; box-shadow: 0 0 38px rgba(246,196,69,0.55), inset 0 4px 12px rgba(255,255,255,0.5); display: flex; align-items: center; justify-content: center; margin-bottom: -18px; z-index: 2; }
+    .ls-big-coin img { width: 112px; height: 112px; object-fit: contain; }
+    .ls-bar-wrap { width: 100%; max-width: 240px; height: 10px; background: rgba(0,0,0,0.45); border-radius: 999px; overflow: hidden; margin: 28px auto 10px; z-index: 3; border: 1px solid rgba(255,255,255,0.25); }
+    .ls-bar { width: 0%; height: 100%; background: linear-gradient(90deg, #ffe27a, #38d66b); border-radius: 999px; transition: width 0.15s linear; }
+    .ls-disclaimer { width: calc(100% + 36px); margin: 0 -18px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: linear-gradient(180deg, #62ba20 0%, #4e9e14 100%); color: #091a03; font-size: 11px; font-weight: 800; line-height: 1.35; text-align: center; z-index: 4; }
 
-    /* TOP HUD */
-    .hud { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px 4px; gap: 6px; }
-    .hud-pill {
-      background: rgba(22,41,30,0.95); border: 1px solid rgba(246,196,69,0.25);
-      border-radius: 14px; padding: 8px; flex: 1; display: flex; align-items: center; justify-content: center;
-      gap: 5px; font-size: 12px; font-weight: 800; white-space: nowrap;
+    /* =========================================
+       LAYER 1: TELEGRAM PROFILE BAR
+       ========================================= */
+    .profile-bar {
+      display: flex; align-items: center; gap: 10px;
+      margin: 10px 12px 4px; padding: 7px 12px;
+      background: rgba(22, 41, 30, 0.95);
+      border: 1.5px solid rgba(246, 196, 69, 0.35);
+      border-radius: 16px;
     }
-
-    /* MINING BAR */
-    .mining-bar {
-      margin: 4px 12px; background: rgba(22,41,30,0.9);
-      border: 1px solid rgba(56,214,107,0.3); border-radius: 16px;
-      padding: 9px 14px; display: flex; align-items: center; justify-content: space-between;
+    .tg-dp {
+      width: 38px; height: 38px; border-radius: 50%;
+      object-fit: cover; border: 2px solid var(--green); flex-shrink: 0;
     }
-    .mining-left { display: flex; align-items: center; gap: 8px; font-size: 19px; font-weight: 900; color: var(--gold); }
-    .mining-rate { font-size: 11px; font-weight: 800; color: var(--green); background: rgba(56,214,107,0.14); padding: 4px 10px; border-radius: 999px; text-align: right; }
+    .tg-info { flex: 1; min-width: 0; }
+    .tg-name { font-size: 14px; font-weight: 900; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .tg-level { font-size: 11px; font-weight: 700; color: var(--gold); }
+    .mini-sprite { width: 38px !important; height: 38px !important; margin: 0 !important; border-width: 2px !important; flex-shrink: 0; }
 
-    #toast {
-      position: fixed; top: 18px; left: 50%; transform: translateX(-50%);
-      background: #102418; border: 1px solid var(--gold); color: #ffe27a;
-      padding: 10px 16px; border-radius: 999px; font-size: 13px; font-weight: 800;
-      z-index: 1000; display: none; box-shadow: 0 8px 24px rgba(0,0,0,0.45); white-space: nowrap;
+    /* =========================================
+       LAYER 1: 3 FRAMED HEADER COUNTER BOXES
+       ========================================= */
+    .hud-boxes {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr 1fr;
+      gap: 6px;
+      padding: 4px 12px 6px;
     }
+    .hud-box {
+      background: #16291e;
+      border: 1.5px solid var(--gold);
+      border-radius: 14px;
+      padding: 7px 8px;
+      display: flex; align-items: center; gap: 6px;
+      min-width: 0;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
+    }
+    .hud-box img { width: 22px; height: 22px; object-fit: contain; flex-shrink: 0; }
+    .hud-box-text { display: flex; flex-direction: column; min-width: 0; line-height: 1.15; }
+    .hud-box-val { font-size: 13px; font-weight: 900; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .hud-box-val.gold { color: var(--gold); }
+    .hud-box-sub { font-size: 9px; font-weight: 800; color: var(--green); white-space: nowrap; }
 
-    .screen { flex: 1; display: none; flex-direction: column; align-items: center; justify-content: flex-start; padding: 10px 14px 86px; overflow-y: auto; }
+    #toast { position: fixed; top: 18px; left: 50%; transform: translateX(-50%); background: #102418; border: 1.5px solid var(--gold); color: #ffe27a; padding: 10px 16px; border-radius: 999px; font-size: 13px; font-weight: 800; z-index: 1000; display: none; box-shadow: 0 8px 24px rgba(0,0,0,0.45); white-space: nowrap; }
+
+    /* =========================================
+       LAYER 2: MAIN GAME AREA
+       ========================================= */
+    .screen { flex: 1; display: none; flex-direction: column; align-items: center; justify-content: flex-start; padding: 8px 14px 86px; overflow-y: auto; }
     .screen.active { display: flex; }
 
-    /* SLOT MACHINE */
-    .slot-frame {
-      width: 100%; max-width: 340px; margin-top: 8px;
-      background: linear-gradient(180deg, #21402c, #112117);
-      border: 4px solid var(--gold); border-radius: 24px; padding: 18px 14px;
-      box-shadow: 0 12px 35px rgba(0,0,0,0.45), inset 0 2px 12px rgba(255,255,255,0.15); text-align: center;
+    /* AUTO-CROPPED LEVEL COIN SPRITE (FROM YOUR 2x5 SHEETS) */
+    .level-coin-sprite {
+      width: 140px; height: 140px; margin: 6px auto 8px;
+      border-radius: 50%; background-color: #ffffff;
+      background-repeat: no-repeat;
+      background-size: 295% 515%;
+      border: 4px solid var(--gold);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.45);
     }
+
+    /* SLOT MACHINE */
+    .slot-frame { width: 100%; max-width: 340px; margin-top: 8px; background: linear-gradient(180deg, #21402c, #112117); border: 4px solid var(--gold); border-radius: 24px; padding: 18px 14px; box-shadow: 0 12px 35px rgba(0,0,0,0.45), inset 0 2px 12px rgba(255,255,255,0.15); text-align: center; }
     .slot-title { font-size: 12px; font-weight: 900; letter-spacing: 1.5px; color: var(--gold); margin-bottom: 12px; }
     .reels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
     .reel { height: 88px; background: #0b160f; border: 2px solid rgba(246,196,69,0.4); border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 44px; }
+    .reel img { width: 58px; height: 58px; object-fit: contain; }
     .reel.spinning { animation: reelPulse 0.16s infinite alternate; }
     @keyframes reelPulse { from{transform:scale(0.92);filter:blur(1px);} to{transform:scale(1.04);filter:blur(0);} }
     .slot-result { min-height: 22px; font-size: 13px; font-weight: 800; color: var(--green); }
 
+    /* =========================================
+       LAYER 3: SPIN CONTROLS (MULTIPLIER + SPIN)
+       ========================================= */
     .controls { width: 100%; max-width: 340px; margin-top: 14px; display: flex; align-items: center; gap: 10px; }
     .mult-btn { background: #1b3624; color: var(--gold); border: 2px solid var(--gold); border-radius: 16px; padding: 15px 14px; font-size: 16px; font-weight: 900; min-width: 78px; cursor: pointer; }
     .spin-btn { flex: 1; background: linear-gradient(180deg, #ffe27a 0%, #f6c445 60%, #d49014 100%); color: #102116; border: none; border-radius: 18px; padding: 15px; font-size: 19px; font-weight: 900; cursor: pointer; box-shadow: 0 6px 20px rgba(246,196,69,0.35); }
@@ -104,7 +152,7 @@
     .card h4 { margin: 0 0 3px; font-size: 14px; }
     .card p { margin: 0; font-size: 12px; color: var(--muted); }
     .tier-card { background: linear-gradient(135deg, #21402c, #13251a); border: 2px solid var(--gold); border-radius: 18px; padding: 16px; width: 100%; max-width: 360px; text-align: center; margin-bottom: 10px; }
-    .tier-big { font-size: 26px; font-weight: 900; color: var(--gold); margin: 4px 0; }
+    .tier-big { font-size: 24px; font-weight: 900; color: var(--gold); margin: 4px 0; }
     .sub-pips { display: flex; gap: 4px; justify-content: center; margin: 10px 0 4px; }
     .pip { width: 22px; height: 8px; border-radius: 999px; background: rgba(255,255,255,0.14); }
     .pip.done { background: var(--green); }
@@ -116,8 +164,10 @@
     .pay-row { display: flex; gap: 6px; margin-top: 8px; }
     .pay-row .btn { flex: 1; padding: 9px 8px; }
 
-    /* BOTTOM NAV */
-    .nav { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(14,27,19,0.97); border-top: 1px solid rgba(246,196,69,0.2); display: flex; padding: 8px 6px calc(8px + env(safe-area-inset-bottom)); gap: 4px; }
+    /* =========================================
+       LAYER 4: BOTTOM NAVIGATION
+       ========================================= */
+    .nav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 100; background: rgba(14,27,19,0.97); border-top: 1px solid rgba(246,196,69,0.2); display: flex; padding: 8px 6px calc(8px + env(safe-area-inset-bottom)); gap: 4px; }
     .nav button { flex: 1; background: transparent; border: none; color: var(--muted); font-size: 10px; font-weight: 700; padding: 7px 2px; border-radius: 12px; display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer; }
     .nav button span { font-size: 18px; }
     .nav button.active { background: rgba(246,196,69,0.16); color: var(--gold); }
@@ -129,32 +179,64 @@
 
   <!-- LOADING SCREEN -->
   <div id="loading-screen">
-    <div class="loader-logo">
-      <div class="loader-mug">☕</div>
-      <div class="loader-title">ESSENTIAL COIN</div>
-      <div class="loader-sub">SPIN • UPGRADE • MINE</div>
+    <div class="ls-top">
+      <img src="essential-coin.png" alt="Essential Coin" class="ls-mascot" />
+      <div class="ls-title-ess">ESSENTIAL</div>
+      <div class="ls-title-coin">COIN</div>
+      <div class="ls-feature">
+        <img src="leaf-coin.png" alt="Leaf Coin" />
+        <span>Collect LEAF COINS to farm<br/>ESSENTIAL COIN</span>
+      </div>
+      <div class="ls-feature ton-line">
+        <img src="essential-coin.png" alt="Essential Coin" />
+        <span>$ESSENTIAL coin will be launching<br/>on TON Soon</span>
+      </div>
+      <div class="ls-bubble">UPCOMING DROP!</div>
     </div>
-    <div style="width:100%;display:flex;flex-direction:column;align-items:center;">
-      <div class="loader-bar-wrap"><div class="loader-bar" id="loader-bar"></div></div>
-      <p class="disclaimer">
-        $ESSENTIAL COIN is a meme coin with no intrinsic value or expectation of financial return. It is intended solely for entertainment purposes.
-      </p>
+    <div class="ls-hero-coin-wrap">
+      <div class="ls-big-coin"><img src="essential-coin.png" alt="Essential Coin" /></div>
+      <div class="ls-bar-wrap"><div class="ls-bar" id="loader-bar"></div></div>
+    </div>
+    <div class="ls-disclaimer">
+      $ ESSENTIAL COIN has no intrinsic value or expectation of financial return.<br/>
+      It's completely useless &amp; meant for entertainment purposes only.
     </div>
   </div>
 
-  <!-- TOP HUD -->
-  <div class="hud">
-    <div class="hud-pill">🍃 <span id="leaf-ui">0</span></div>
-    <div class="hud-pill">⚡ <span id="energy-ui">50</span>/<span id="max-energy-ui">200</span></div>
-    <div class="hud-pill">🏆 <span id="tier-pill-ui">Bronze 10</span></div>
+  <!-- TELEGRAM PROFILE BAR -->
+  <div class="profile-bar">
+    <img id="tg-dp" src="essential-coin.png" alt="User DP" class="tg-dp" />
+    <div class="tg-info">
+      <div id="tg-name" class="tg-name">Player</div>
+      <div id="tg-level" class="tg-level">Bronze 10</div>
+    </div>
+    <div id="tg-level-logo" class="level-coin-sprite mini-sprite"></div>
   </div>
 
-  <!-- ESSENTIAL COIN FARMING BAR -->
-  <div class="mining-bar">
-    <div class="mining-left"><span>☕</span><span id="ess-ui">0.0000</span></div>
-    <div class="mining-rate">
-      +<span id="rate-ui">0.25</span> /hr
-      <div style="font-size:10px;color:#ffe27a;" id="boost-ui">Friends Boost: +0%</div>
+  <!-- 3 FRAMED HEADER COUNTER BOXES -->
+  <div class="hud-boxes">
+    <div class="hud-box">
+      <img src="leaf-coin.png" alt="Leaf" />
+      <div class="hud-box-text">
+        <span class="hud-box-val" id="leaf-ui">0</span>
+        <span class="hud-box-sub" style="color:var(--muted);">LEAF</span>
+      </div>
+    </div>
+
+    <div class="hud-box">
+      <img src="essential-coin.png" alt="Essential Coin" />
+      <div class="hud-box-text">
+        <span class="hud-box-val gold" id="ess-ui">0.0000</span>
+        <span class="hud-box-sub">+<span id="rate-ui">0.25</span>/hr <span id="boost-ui">(+0%)</span></span>
+      </div>
+    </div>
+
+    <div class="hud-box">
+      <img src="energy-jar.png" alt="Energy" />
+      <div class="hud-box-text">
+        <span class="hud-box-val"><span id="energy-ui">50</span>/<span id="max-energy-ui">200</span></span>
+        <span class="hud-box-sub" style="color:var(--muted);">ENERGY</span>
+      </div>
     </div>
   </div>
 
@@ -163,11 +245,11 @@
     <div class="slot-frame">
       <div class="slot-title">ESSENTIAL SLOT MACHINE</div>
       <div class="reels">
-        <div class="reel" id="reel-0">🍃</div>
-        <div class="reel" id="reel-1">☕</div>
-        <div class="reel" id="reel-2">⚡</div>
+        <div class="reel" id="reel-0"><img src="leaf-coin.png" alt="Leaf" /></div>
+        <div class="reel" id="reel-1"><img src="essential-coin.png" alt="Essential Coin" /></div>
+        <div class="reel" id="reel-2"><img src="energy-jar.png" alt="Energy" /></div>
       </div>
-      <div class="slot-result" id="slot-result">Joining Bonus: +50⚡ & 1,500🍃 Ready!</div>
+      <div class="slot-result" id="slot-result">Joining Bonus: +50 Energy & 1,500 Leaf Coins!</div>
     </div>
 
     <div class="controls">
@@ -188,14 +270,15 @@
   <div class="screen" id="screen-upgrade">
     <div class="tier-card">
       <div style="font-size:12px;color:var(--muted);font-weight:700;">CURRENT LEVEL</div>
+      <div class="level-coin-sprite" id="level-coin-sprite"></div>
       <div class="tier-big" id="up-tier-title">Bronze 10</div>
       <div style="font-size:12px;color:var(--green);font-weight:700;" id="up-next-info">Next: Bronze 9 (+0.28 /hr)</div>
       <div class="sub-pips" id="sub-pips"></div>
       <div style="font-size:11px;color:var(--muted);margin:6px 0 12px;" id="tier-bonus-preview">
-        Finish Bronze 1 → Silver 10 Bonus: +2,000🍃 & +50⚡
+        Finish Bronze 1 → Silver 10 Bonus: +2,000 Leaf & +50 Energy
       </div>
       <button class="btn" style="width:100%;padding:13px;font-size:14px;" id="upgrade-btn" onclick="upgradeLevel()">
-        Upgrade (🍃 220)
+        Upgrade (220 Leaf)
       </button>
     </div>
 
@@ -203,7 +286,7 @@
       <div class="card">
         <div>
           <h4>📊 Mining Speed Formula</h4>
-          <p>Base Speed (from Bronze 10 → Rainbow 1) × (1 + Referral Boost %). Friends passively boost your farming speed.</p>
+          <p>Base Speed (Bronze 10 → Rainbow 1) × (1 + Referral Boost %). Friends passively boost your farming speed.</p>
         </div>
       </div>
     </div>
@@ -248,14 +331,14 @@
       <div class="card">
         <div>
           <h4>👤 Normal Telegram User</h4>
-          <p>+60⚡ Energy • +500🍃 • <b>+5% Speed</b></p>
+          <p>+60⚡ Energy • +500 Leaf • <b>+5% Speed</b></p>
         </div>
         <button class="btn" onclick="inviteTest(false)">+Test</button>
       </div>
       <div class="card">
         <div>
           <h4>⭐ Telegram Premium User</h4>
-          <p>+100⚡ Energy • +1,500🍃 • <b>+10% Speed</b></p>
+          <p>+100⚡ Energy • +1,500 Leaf • <b>+10% Speed</b></p>
         </div>
         <button class="btn star" onclick="inviteTest(true)">+Test</button>
       </div>
@@ -279,20 +362,54 @@
     const tg = window.Telegram && window.Telegram.WebApp;
     if (tg) { tg.ready(); tg.expand(); }
 
+    // AUTO-LOAD TELEGRAM NAME & DP
+    function loadTelegramProfile() {
+      const user = tg && tg.initDataUnsafe && tg.initDataUnsafe.user;
+      if (!user) return;
+      const displayName = user.username
+        ? `@${user.username}`
+        : [user.first_name, user.last_name].filter(Boolean).join(" ");
+      if (displayName) document.getElementById("tg-name").textContent = displayName;
+      if (user.photo_url) document.getElementById("tg-dp").src = user.photo_url;
+    }
+    loadTelegramProfile();
+
     const TIERS = [
       "Bronze", "Silver", "Gold", "Platinum", "Diamond",
       "Pink Diamond", "Ruby", "Emerald", "Sapphire", "Amethyst", "Obsidian", "Rainbow"
     ];
-    const SYMBOLS = ["🍃", "🍃", "🍃", "☕", "⚡"];
+
+    const TIER_FILES = {
+      "Bronze": "bronze.jpg",
+      "Silver": "silver.jpg",
+      "Gold": "gold.jpg",
+      "Platinum": "platinum.jpg",
+      "Diamond": "diamond.jpg",
+      "Pink Diamond": "pink-diamond.jpg",
+      "Ruby": "ruby.jpg",
+      "Emerald": "emerald.jpg",
+      "Sapphire": "sapphire.jpg",
+      "Amethyst": "amethyst.jpg",
+      "Obsidian": "obsidian.jpg",
+      "Rainbow": "rainbow.jpg"
+    };
+
+    const SYMBOLS = ["LEAF", "LEAF", "LEAF", "ESS", "ENERGY"];
+
+    function renderSymbol(sym) {
+      if (sym === "ESS") return '<img src="essential-coin.png" alt="Essential Coin" />';
+      if (sym === "LEAF") return '<img src="leaf-coin.png" alt="Leaf Coin" />';
+      return '<img src="energy-jar.png" alt="Energy" />';
+    }
 
     const defaultState = {
-      leafCoins: 1500,     // Joining coins: enough to upgrade Bronze 10 -> Bronze 6
+      leafCoins: 1500,
       essentialCoins: 0,
-      tierIndex: 0,        // 0 = Bronze
-      subLevel: 10,        // 10 down to 1
+      tierIndex: 0,
+      subLevel: 10,
       baseMiningPerHour: 0.25,
-      referralBoostPct: 0, // +5% normal, +10% premium
-      energy: 50,          // Joining energy: 50
+      referralBoostPct: 0,
+      energy: 50,
       maxEnergy: 200,
       multiplier: 1,
       referrals: 0,
@@ -311,39 +428,49 @@
       window._t = setTimeout(() => el.style.display = "none", 2600);
     }
 
-    function getTotalMiningPerHour() {
-      return state.baseMiningPerHour * (1 + state.referralBoostPct / 100);
+    function updateCoinSprite(tierName, subLevel) {
+      const file = TIER_FILES[tierName] || "bronze.jpg";
+      const idx = 10 - subLevel; // 0 = LVL 10, ..., 9 = LVL 1
+      const col = idx % 2;
+      const row = Math.floor(idx / 2);
+      const xPct = col === 0 ? 18 : 82;
+      const yPct = 4 + row * 23;
+
+      ["level-coin-sprite", "tg-level-logo"].forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.style.backgroundImage = `url('${file}')`;
+        el.style.backgroundPosition = `${xPct}% ${yPct}%`;
+      });
+
+      const lvlEl = document.getElementById("tg-level");
+      if (lvlEl) lvlEl.textContent = `${tierName} ${subLevel}`;
     }
 
+    function getTotalMiningPerHour() { return state.baseMiningPerHour * (1 + state.referralBoostPct / 100); }
     function getGlobalStep() { return state.tierIndex * 10 + (11 - state.subLevel); }
-
     function getUpgradeCost() {
       const step = getGlobalStep();
       return Math.round((150 + step * 50 + Math.pow(step, 1.55) * 15) / 10) * 10;
     }
-
     function getMiningIncrease() {
       const step = getGlobalStep();
       return Number((0.2 + step * 0.08 + state.tierIndex * 0.5).toFixed(2));
     }
-
     function getTierReward(tierIdx) {
       return { coins: (tierIdx + 1) * 2000, energy: 50 + tierIdx * 20 };
     }
-
     function getAllowedMultipliers() {
       const list = [1, 2];
       if (state.energy >= 100) list.push(5);
       if (state.energy > 100) list.push(10);
       return list;
     }
-
     function enforceMultiplierLimit() {
       const allowed = getAllowedMultipliers();
       if (!allowed.includes(state.multiplier)) state.multiplier = allowed[allowed.length - 1];
       if (state.energy < state.multiplier) state.multiplier = 1;
     }
-
     function cycleMultiplier() {
       if (isSpinning) return;
       const allowed = getAllowedMultipliers();
@@ -353,7 +480,6 @@
 
     function render() {
       enforceMultiplierLimit();
-
       const tierName = TIERS[state.tierIndex];
       const levelLabel = `${tierName} ${state.subLevel}`;
       const totalRate = getTotalMiningPerHour();
@@ -361,10 +487,9 @@
       document.getElementById("leaf-ui").textContent = Math.floor(state.leafCoins).toLocaleString();
       document.getElementById("energy-ui").textContent = state.energy;
       document.getElementById("max-energy-ui").textContent = state.maxEnergy;
-      document.getElementById("tier-pill-ui").textContent = levelLabel;
       document.getElementById("ess-ui").textContent = state.essentialCoins.toFixed(4);
       document.getElementById("rate-ui").textContent = totalRate.toFixed(2);
-      document.getElementById("boost-ui").textContent = `Friends Boost: +${state.referralBoostPct}%`;
+      document.getElementById("boost-ui").textContent = `(+${state.referralBoostPct}%)`;
       document.getElementById("energy-bar").style.width = Math.min(100, (state.energy / state.maxEnergy) * 100) + "%";
 
       document.getElementById("mult-btn").textContent = `x${state.multiplier}`;
@@ -375,7 +500,8 @@
       const maxM = state.energy > 100 ? "x10" : (state.energy >= 100 ? "x5" : "x2");
       document.getElementById("mult-info").textContent = `Max Multiplier: ${maxM}`;
 
-      // Upgrade screen
+      updateCoinSprite(tierName, state.subLevel);
+
       const isMax = state.tierIndex === TIERS.length - 1 && state.subLevel === 1;
       document.getElementById("up-tier-title").textContent = levelLabel;
       const pipsEl = document.getElementById("sub-pips");
@@ -401,10 +527,10 @@
         const reward = getTierReward(state.tierIndex);
         const nextTierName = TIERS[state.tierIndex + 1] || "MAX";
         document.getElementById("tier-bonus-preview").textContent = state.tierIndex < TIERS.length - 1
-          ? `Finish ${tierName} 1 → ${nextTierName} 10 Bonus: +${reward.coins.toLocaleString()}🍃 & +${reward.energy}⚡`
+          ? `Finish ${tierName} 1 → ${nextTierName} 10 Bonus: +${reward.coins.toLocaleString()} Leaf & +${reward.energy} Energy`
           : "Final Tier!";
 
-        upBtn.textContent = `Upgrade (🍃 ${cost.toLocaleString()})`;
+        upBtn.textContent = `Upgrade (${cost.toLocaleString()} Leaf)`;
         upBtn.disabled = state.leafCoins < cost;
       }
 
@@ -429,27 +555,31 @@
       reels.forEach(r => r.classList.add("spinning"));
 
       let ticks = 0;
+      const currentSyms = ["LEAF", "ESS", "ENERGY"];
       const anim = setInterval(() => {
-        reels.forEach(r => r.textContent = SYMBOLS[Math.floor(Math.random() * SYMBOLS.length)]);
+        reels.forEach((r, idx) => {
+          const sym = SYMBOLS[Math.floor(Math.random() * SYMBOLS.length)];
+          currentSyms[idx] = sym;
+          r.innerHTML = renderSymbol(sym);
+        });
         ticks++;
         if (ticks >= 8) {
           clearInterval(anim);
           reels.forEach(r => r.classList.remove("spinning"));
-          const final = reels.map(r => r.textContent);
 
-          if (final[0] === final[1] && final[1] === final[2]) {
-            if (final[0] === "🍃") {
+          if (currentSyms[0] === currentSyms[1] && currentSyms[1] === currentSyms[2]) {
+            if (currentSyms[0] === "LEAF") {
               const win = 500 * bet; state.leafCoins += win;
-              resEl.textContent = `JACKPOT! +${win.toLocaleString()}🍃`;
-            } else if (final[0] === "☕") {
+              resEl.textContent = `JACKPOT! +${win.toLocaleString()} Leaf Coins`;
+            } else if (currentSyms[0] === "ESS") {
               const win = 0.05 * bet; state.essentialCoins += win;
-              resEl.textContent = `MEGA! +${win.toFixed(4)} ☕`;
+              resEl.textContent = `MEGA! +${win.toFixed(4)} ESSENTIAL COIN`;
             } else {
               const win = 10 * bet; state.energy = Math.min(state.maxEnergy, state.energy + win);
-              resEl.textContent = `ENERGY! +${win}⚡`;
+              resEl.textContent = `ENERGY! +${win} Energy`;
             }
           } else {
-            const leaves = final.filter(s => s === "🍃").length;
+            const leaves = currentSyms.filter(s => s === "LEAF").length;
             const win = (leaves > 0 ? leaves * 100 : 50) * bet;
             state.leafCoins += win;
             resEl.textContent = `+${win.toLocaleString()} Leaf Coins`;
@@ -473,7 +603,7 @@
         state.tierIndex += 1; state.subLevel = 10;
         state.leafCoins += reward.coins;
         state.energy = Math.min(state.maxEnergy, state.energy + reward.energy);
-        showToast(`🎉 ${TIERS[state.tierIndex]} Unlocked! +${reward.coins.toLocaleString()}🍃 +${reward.energy}⚡`);
+        showToast(`🎉 ${TIERS[state.tierIndex]} Unlocked! +${reward.coins.toLocaleString()} Leaf +${reward.energy}⚡`);
       } else {
         state.subLevel -= 1;
         showToast(`⬆️ Upgraded to ${TIERS[state.tierIndex]} ${state.subLevel}!`);
@@ -504,7 +634,7 @@
       state.energy = Math.min(state.maxEnergy, state.energy + eGain);
       state.leafCoins += cGain;
       state.referralBoostPct += bGain;
-      showToast(`${isPremium ? "⭐ Premium" : "👤 Normal"} Invite: +${eGain}⚡ +${cGain}🍃 +${bGain}% Speed`);
+      showToast(`${isPremium ? "⭐ Premium" : "👤 Normal"} Invite: +${eGain}⚡ +${cGain} Leaf +${bGain}% Speed`);
       save(); render();
     }
 
@@ -521,30 +651,27 @@
       btn.classList.add("active");
     }
 
-    // Passive Essential Coin farming every second (Base + Friends Boost)
     setInterval(() => {
       state.essentialCoins += getTotalMiningPerHour() / 3600;
       save();
       document.getElementById("ess-ui").textContent = state.essentialCoins.toFixed(4);
     }, 1000);
 
-    // Energy regeneration (+1 every 5s)
     setInterval(() => {
       if (state.energy < state.maxEnergy) { state.energy += 1; save(); render(); }
     }, 5000);
 
-    // Loading animation
     let pct = 0;
     const bar = document.getElementById("loader-bar");
     const loader = setInterval(() => {
-      pct += 25; bar.style.width = pct + "%";
+      pct += 20; bar.style.width = pct + "%";
       if (pct >= 100) {
         clearInterval(loader);
         const s = document.getElementById("loading-screen");
         s.style.opacity = "0";
         setTimeout(() => s.style.display = "none", 400);
       }
-    }, 150);
+    }, 280);
 
     render();
   </script>
